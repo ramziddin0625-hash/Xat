@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Maktub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0820;--bg2:#2e0f3a;--gold:#f5b942;--gold2:#ffd98a;--paper:#f6ead2;--ink:#6a3b2a;--txt:#f3dff0;
+--serif:'Cormorant Garamond',Georgia,serif;--hand:'Caveat','Segoe Script',cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh;margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--txt);font-family:var(--serif);overflow:hidden;user-select:none;-webkit-user-select:none}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd98a;opacity:.5;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(105vh)}to{transform:translateY(-10vh)}}
+#dots{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:5}
+#dots b{width:18px;height:4px;border-radius:3px;background:#ffffff26;transition:.4s}
+#dots b.on{background:var(--gold)}
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px 48px;text-align:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:.6s;overflow-y:auto}
+section.on{opacity:1;visibility:visible;transform:none}
+.cap{letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(32px,9.5vw,50px);font-weight:500;margin:0 0 12px;color:var(--gold2);line-height:1.08}
+h1 em{color:var(--gold)}
+p{margin:0 0 18px;font-size:18px;line-height:1.4;max-width:340px}
+.hand{font-family:var(--hand);font-size:22px}
+.btn{font:inherit;font-size:19px;color:#3a1a00;background:linear-gradient(#ffd98a,#f0a92e);border:0;border-radius:30px;padding:12px 30px;box-shadow:0 8px 24px #f5b94240;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.btn[disabled]{opacity:.4}
+.pad{display:grid;grid-template-columns:repeat(3,68px);gap:14px;margin-top:22px}
+.pad button{height:68px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff12;color:var(--txt);font:inherit;font-size:26px;cursor:pointer}
+.pad button:active{background:#f5b94255}
+.pins{display:flex;gap:14px;margin:6px 0 4px}
+.pins s{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);display:block}
+.pins s.f{background:var(--gold)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.card{width:min(86vw,320px);padding:14px;background:linear-gradient(135deg,#c2376a,#8e1f4c);border-radius:14px;box-shadow:0 20px 50px #0008;margin-bottom:26px}
+.card div{background:var(--paper);color:var(--ink);border-radius:8px;padding:30px 18px;font-size:23px;line-height:1.25}
+.card div big{display:block;font-size:40px;margin-bottom:8px}
+.env{width:min(84vw,310px);height:200px;background:linear-gradient(160deg,#f6e4b8,#e2bf7a);border-radius:10px;position:relative;box-shadow:0 20px 50px #0009;margin:6px 0 26px;cursor:pointer}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.5%,#0000001a 50%),linear-gradient(-155deg,transparent 49.5%,#0000001a 50%);border-radius:10px}
+.seal{position:absolute;left:50%;top:44%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(#e0405f,#a01a3a);display:grid;place-items:center;font-size:24px;animation:pu 1.6s infinite;box-shadow:0 0 0 0 #e0405f88}
+@keyframes pu{70%{box-shadow:0 0 0 18px #e0405f00}}
+.env span{position:absolute;left:14px;right:14px;bottom:14px;background:#fff6;border-radius:6px;padding:9px;font-family:var(--hand);font-size:22px;color:var(--ink)}
+.paper{background:var(--paper);color:var(--ink);width:min(90vw,340px);max-height:60dvh;overflow:auto;border-radius:6px;padding:22px 20px;text-align:left;font-family:var(--hand);font-size:23px;line-height:1.25;box-shadow:0 20px 50px #000a;margin-bottom:22px;transform:rotate(-1.2deg)}
+.paper p{font-size:inherit;margin:0 0 10px}
+.paper .sg{text-align:right;color:#a2342f}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;min-height:54px}
+#no{font:inherit;font-size:17px;color:#d9c3d6;background:transparent;border:1px solid #ffffff2a;border-radius:30px;padding:10px 22px;cursor:pointer}
+#no.run{position:fixed;z-index:9}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:340px;margin-bottom:16px}
+.chips button{font:inherit;font-size:18px;color:var(--txt);background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:9px 16px;cursor:pointer}
+.chips button.on{background:var(--gold);color:#3a1a00;border-color:var(--gold)}
+input{width:min(86vw,320px);font:inherit;font-size:19px;color:var(--txt);background:#ffffff12;border:1px solid #ffffff33;border-radius:14px;padding:13px 16px;margin-bottom:12px;text-align:center;user-select:text;-webkit-user-select:text;color-scheme:dark;appearance:none;-webkit-appearance:none;min-height:50px}
+input::placeholder{color:#f3dff088}
+input:focus{outline:2px solid var(--gold);border-color:transparent}
+.h{position:fixed;top:-30px;font-size:22px;animation:fall linear forwards;pointer-events:none;z-index:2}
+@keyframes fall{to{transform:translateY(112vh) rotate(60deg)}}
+small{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;opacity:.35;text-transform:uppercase;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div id="dots"></div>
+
+<section id="s0" class="on">
+  <div class="cap" id="cap"></div>
+  <h1>Bu maktub <em>qulflangan</em></h1>
+  <p style="font-size:15px;opacity:.8">Ochish uchun maxfiy kodni kiriting.</p>
+  <div class="pins" id="pins"><s></s><s></s><s></s><s></s></div>
+  <div class="pad" id="pad"></div>
+</section>
+
+<section id="s1">
+  <div class="card"><div><big>🌹</big>Sen bilan o’tgan har lahza menga juda qadrli.</div></div>
+  <button class="btn" data-next>Davom etish</button>
+</section>
+
+<section id="s2">
+  <div class="cap">Konvertni ochish uchun bos</div>
+  <div class="env" id="env"><div class="seal">💌</div><span>Sen uchun…</span></div>
+</section>
+
+<section id="s3">
+  <div class="paper">
+    <p id="hi"></p>
+    <p>Ba’zi gaplarni yuzma-yuz aytish qiyin, shuning uchun senga shunday yo’l topdim.</p>
+    <p>Sen bilan gaplashish, kulish, vaqt o’tkazish menga yoqadi. Seni yaqinroq bilishni xohlayman.</p>
+    <p>Quyida bir necha savol bor. Ularga ochiq javob ber, men kutaman.</p>
+    <p class="sg" id="sg"></p>
+  </div>
+  <button class="btn" data-next>Savollarga o’tish</button>
+</section>
+
+<section id="s4">
+  <div class="cap">1-savol</div>
+  <h1>Uchrashsak<br>bo’ladimi?</h1>
+  <p class="hand" style="color:var(--gold2)">Faqat bir finjon qahva uchun ham bo’ladi</p>
+  <div class="row"><button class="btn" id="yes">Ha, bo’ladi ❤️ </button><button id="no">Yo’q</button></div>
+</section>
+
+<section id="s5">
+  <div class="cap">2-savol</div>
+  <h1>Senga<br>nimalar yoqadi?</h1>
+  <p style="font-size:15px;opacity:.8">Bir nechtasini tanlashing mumkin</p>
+  <div class="chips" id="chips"></div>
+  <input id="like" placeholder="Yoki o’zing yoz…" maxlength="120" autocomplete="off">
+  <button class="btn" id="q2">Keyingisi</button>
+</section>
+
+<section id="s6">
+  <div class="cap">3-savol</div>
+  <h1>Qachon<br>uchrashamiz?</h1>
+  <p style="font-size:15px;opacity:.8">Senga qulay kun va vaqtni tanla</p>
+  <input id="date" type="date" aria-label="Sana">
+  <input id="time" type="time" aria-label="Vaqt">
+  <button class="btn" id="q3" disabled>Keyingisi</button>
+</section>
+
+<section id="s7">
+  <div class="cap">4-savol</div>
+  <h1>Qayerda<br>uchrashamiz?</h1>
+  <p style="font-size:15px;opacity:.8">Joyni o’zing yoz: kafe, park, boshqa joy…</p>
+  <input id="place" placeholder="Masalan: Magic City, kafe…" maxlength="150" autocomplete="off">
+  <button class="btn" id="q4" disabled>Yuborish</button>
+</section>
+
+<section id="s8">
+  <h1>Rahmat ❤</h1>
+  <p class="hand" style="font-size:26px;color:var(--gold2)">Javoblaring menga yetib bordi.</p>
+  <p class="hand" id="sum"></p>
+  <p class="hand" id="fin"></p>
+</section>
+
+<small>Online taklifnoma</small>
+
+<script>
+/* ====== SOZLAMALAR — shu yerni o’zgartiring ====== */
+const CFG = {
+  TO: 'Sevgilim   ...',      // Kimga (noma'lum ko'rinishda)
+  FROM: 'Ramziddindan',       // Kimdan
+  PIN: '8080',             // Maxfiy kod (4 raqam)
+  BOT_TOKEN: '9133866679:AAG3X_f0aNiiUVxIV7L7A9-4Xt2GfEbuf9o',   // BotFather bergan token
+  CHAT_ID: '7998266869',       // Sizning Telegram ID raqamingiz
+  ENDPOINT: ''             // Bo'sh qoldiring
+};
+/* ================================================ */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const N = $$('section').length;
+let step = 0, started = Date.now(), noTries = 0;
+const ans = {like:'', date:'', time:'', place:''};
+
+function notify(text){
+  const dev = (navigator.userAgent.match(/\(([^)]+)\)/)||[,''])[1].slice(0,60);
+  const msg = '💌 ' + text + '\n🕒 ' + new Date().toLocaleString('uz-UZ') + '\n📱 ' + dev;
+  try{
+    if (CFG.ENDPOINT) fetch(CFG.ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg}),keepalive:true}).catch(()=>{});
+    else if (CFG.BOT_TOKEN && CFG.CHAT_ID) fetch('https://api.telegram.org/bot'+CFG.BOT_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CFG.CHAT_ID,text:msg}),keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+
+for(let i=0;i<N;i++) $('#dots').appendChild(document.createElement('b'));
+function go(n){
+  step = n;
+  $$('section').forEach((s,i)=>s.classList.toggle('on',i===n));
+  $$('#dots b').forEach((b,i)=>b.classList.toggle('on',i<=n));
+}
+go(0);
+
+$('#cap').textContent = CFG.TO + ' uchun';
+$('#hi').textContent = CFG.TO + ',';
+$('#sg').textContent = CFG.FROM ? '— ' + CFG.FROM : '';
+
+for(let i=0;i<26;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=(9+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';d.style.opacity=.2+Math.random()*.5;$('#fx').appendChild(d)}
+
+/* PIN */
+let pin = '';
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{
+  const b=document.createElement('button');
+  if(!k){b.style.visibility='hidden'} else b.textContent=k;
+  b.onclick=()=>press(k); $('#pad').appendChild(b);
+});
+function press(k){
+  if(k==='⌫') pin=pin.slice(0,-1); else if(pin.length<4) pin+=k;
+  $$('#pins s').forEach((s,i)=>s.classList.toggle('f',i<pin.length));
+  if(pin.length===4){
+    if(pin===CFG.PIN){ notify(CFG.TO+' to’g’ri kodni kiritdi 🔓'); setTimeout(()=>go(1),300); }
+    else { const p=$('#pins'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); noTries++; if(noTries===1||noTries%3===0) notify('Noto’g’ri kod kiritildi: '+pin+' (urinish: '+noTries+')'); setTimeout(()=>{pin='';$$('#pins s').forEach(s=>s.classList.remove('f'))},450); }
+  }
+}
+
+/* o'tishlar */
+$$('[data-next]').forEach(b=>b.onclick=()=>{ if(step===3) notify('Maktubni oxirigacha o’qidi 📖'); go(step+1); });
+$('#env').onclick=()=>{ notify('Konvertni ochdi ✉️'); go(3); };
+
+/* 1-savol: Yo'q tugmasi qochadi */
+const no = $('#no'); let runs = 0;
+function run(e){
+  e.preventDefault();
+  runs++;
+  if(runs===1) notify('1-savol: «Yo’q» tugmasiga bosmoqchi bo’ldi 😄 (u qochib ketdi)');
+  no.classList.add('run');
+  const w=innerWidth-no.offsetWidth-20, h=innerHeight-no.offsetHeight-20;
+  no.style.left=(10+Math.random()*w)+'px'; no.style.top=(10+Math.random()*h)+'px';
+}
+['pointerenter','touchstart','click'].forEach(ev=>no.addEventListener(ev,run,{passive:false}));
+$('#yes').onclick=()=>{ notify('1-savol: «Uchrashsak bo’ladimi?» → ✅ HA, BO’LADI!'); go(5); };
+
+/* 2-savol: nimalar yoqadi */
+['☕ Kofe','🎬 Kino','🌳 Sayr','🍽 Restoran','📚 Kitoblar','🎧 Musiqa','🍦 Muzqaymoq','🎮 O’yinlar'].forEach(t=>{
+  const b=document.createElement('button'); b.textContent=t; b.onclick=()=>b.classList.toggle('on'); $('#chips').appendChild(b);
+});
+$('#q2').onclick=()=>{
+  const sel=$$('#chips .on').map(b=>b.textContent);
+  const own=$('#like').value.trim(); if(own) sel.push(own);
+  ans.like = sel.join(', ') || '—';
+  notify('2-savol: «Senga nimalar yoqadi?» → '+ans.like);
+  go(6);
+};
+
+/* 3-savol: qachon */
+const chk3=()=>{ $('#q3').disabled = !($('#date').value && $('#time').value); };
+$('#date').oninput=chk3; $('#time').oninput=chk3;
+$('#date').min = new Date().toISOString().slice(0,10);
+$('#q3').onclick=()=>{
+  ans.date=$('#date').value; ans.time=$('#time').value;
+  notify('3-savol: «Qachon uchrashamiz?» → '+ans.date+', soat '+ans.time);
+  go(7);
+};
+
+/* 4-savol: qayerda */
+$('#place').oninput=()=>{ $('#q4').disabled = !$('#place').value.trim(); };
+$('#q4').onclick=()=>{
+  ans.place=$('#place').value.trim();
+  notify('4-savol: «Qayerda uchrashamiz?» → '+ans.place+'\n\n📋 XULOSA\n❤️ Uchrashuvga rozi\n🎯 Yoqadi: '+ans.like+'\n📅 Qachon: '+ans.date+', soat '+ans.time+'\n📍 Qayerda: '+ans.place+'\n⏱ Sayt ochilganiga '+Math.round((Date.now()-started)/1000)+' soniya bo’ldi.');
+  $('#sum').textContent = '📅 '+ans.date+', '+ans.time+'  📍 '+ans.place;
+  $('#fin').textContent = CFG.FROM ? CFG.FROM+' ↔ '+CFG.TO : '';
+  go(8); rain();
+};
+
+function rain(){
+  const em=['❤','💖','💌','✨','🌹','💗'];
+  for(let i=0;i<60;i++){const h=document.createElement('div');h.className='h';h.textContent=em[i%em.length];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(3+Math.random()*4)+'s';h.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}
+  if(step===8) setTimeout(rain,6000);
+}
+
+notify(CFG.TO+' saytni ochdi 👀');
+</script>
+</body>
+</html>
